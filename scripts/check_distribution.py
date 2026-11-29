@@ -5,14 +5,21 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import tomllib
 import zipfile
 from pathlib import Path
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build and verify parse-xml1 distributions.")
+    parser.add_argument("--tag", default="")
     parser.add_argument("--output-dir", type=Path, default=Path("dist"))
     args = parser.parse_args()
+    project = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))["project"]
+    version = project["version"]
+    if args.tag and args.tag != f"v{version}":
+        raise SystemExit("Release tag must match the package version.")
+
     output_dir = args.output_dir.resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -20,10 +27,10 @@ def main() -> None:
         ["uv", "build", "--no-sources", "--out-dir", str(output_dir)],
         check=True,
     )
-    wheels = sorted(output_dir.glob("parse_xml1-0.1.0-*.whl"))
-    sdists = sorted(output_dir.glob("parse_xml1-0.1.0.tar.gz"))
+    wheels = sorted(output_dir.glob(f"parse_xml1-{version}-*.whl"))
+    sdists = sorted(output_dir.glob(f"parse_xml1-{version}.tar.gz"))
     if len(wheels) != 1 or len(sdists) != 1:
-        raise SystemExit("Expected exactly one parse-xml1 0.1.0 wheel and source archive.")
+        raise SystemExit(f"Expected exactly one parse-xml1 {version} wheel and source archive.")
 
     with zipfile.ZipFile(wheels[0]) as wheel:
         names = set(wheel.namelist())
