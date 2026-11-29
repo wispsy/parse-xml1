@@ -39,3 +39,5 @@ uv run --frozen python scripts/check_distribution.py --output-dir /tmp/parse-xml
 
 The distribution check builds both wheel and source archive and verifies that
 the installed wheel imports the typed `parse_xml1` package.
+
+See [release instructions](docs/releasing.md) for PyPI Trusted Publishing setup.
