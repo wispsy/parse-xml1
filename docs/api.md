@@ -13,7 +13,8 @@ declarations, elements, attributes, text, comments, processing instructions,
 CDATA sections, and XML character/entity references. It does not validate
 against a DTD, load external subsets, or resolve external entities. Internal
 general entities declared in the document's internal subset are expanded under
-the configured entity-expansion limit.
+the configured entity-expansion limit and a fixed 64-level nesting limit.
+Exceeding either limit raises `ParseLimitError`.
 
 ## Values and source
 

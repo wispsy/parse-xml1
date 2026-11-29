@@ -59,6 +59,7 @@ _PREDEFINED_ENTITIES = {
     "apos": "'",
     "quot": '"',
 }
+_MAX_ENTITY_DEPTH = 64
 
 
 def _is_xml_char(char: str) -> bool:
@@ -210,6 +211,8 @@ class _Parser:
                 if reference in _PREDEFINED_ENTITIES:
                     value = self.entities[reference]
                 else:
+                    if len(stack) >= _MAX_ENTITY_DEPTH:
+                        self.fail("entity-depth-limit", "XML entity nesting limit exceeded.")
                     value = self.decode(self.entities[reference], attribute=attribute, stack=stack + (reference,))
                 self.expanded_characters += len(value)
                 if self.expanded_characters > self.options.max_entity_expansion:

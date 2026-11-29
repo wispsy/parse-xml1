@@ -56,6 +56,20 @@ def test_doctype_comments_do_not_declare_entities():
     assert error.value.diagnostic.code == "undefined-entity"
 
 
+def test_deep_entity_chains_raise_parse_error_before_python_recursion():
+    depth = 2_000
+    declarations = []
+    for index in range(depth - 1, -1, -1):
+        value = f"&e{index + 1};" if index + 1 < depth else "done"
+        declarations.append(f'<!ENTITY e{index} "{value}">')
+    source = f'<!DOCTYPE root [{"".join(declarations)}]><root>&e0;</root>'
+
+    with pytest.raises(ParseError) as error:
+        parse(source)
+
+    assert error.value.diagnostic.code == "entity-depth-limit"
+
+
 def test_unicode_names_self_closing_and_source_spans():
     source = "<根><子-1 value='é'/></根>"
     document = parse(source)
