@@ -1,10 +1,31 @@
-# parse-xml1
+<table>
+  <tr>
+    <td valign="middle">
+      <img src="docs/assets/parse-xml1-avatar.png" width="75" alt="parse-xml1 mark" />
+    </td>
+    <td valign="middle">
+      <h1>parse-xml1</h1>
+      <a href="docs/native-toolchain.md"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-manual-lightgrey" alt="CI 🍑: manual" /></a>
+      <a href="https://pypi.org/project/parse-xml1/"><img src="https://img.shields.io/pypi/v/parse-xml1" alt="PyPI version" /></a>
+      <a href="#quickstart"><img src="https://img.shields.io/badge/Python-3.14%2B-blue" alt="Python 3.14+" /></a>
+    </td>
+  </tr>
+</table>
 
 A source-preserving XML 1.0 parser for Python 3.14+, with no runtime
 dependencies.
 
+## Quickstart
+
 ```sh
 python -m pip install parse-xml1
+```
+
+Or in a compatible [evok](https://github.com/wispsy/evok) project:
+
+```sh
+ev add parse-xml1
+ev install
 ```
 
 ```python
@@ -29,15 +50,4 @@ node, nesting, and entity-expansion limits.
 See the [API contract](docs/api.md) for node types, source spans, limits, and
 entity handling.
 
-## Development
-
-```sh
-uv sync --locked
-uv run --frozen python -m pytest
-uv run --frozen python scripts/check_distribution.py --output-dir /tmp/parse-xml1-candidate
-```
-
-The distribution check builds both wheel and source archive and verifies that
-the installed wheel imports the typed `parse_xml1` package.
-
-See [release instructions](docs/releasing.md) for PyPI Trusted Publishing setup.
+See [verification](docs/native-toolchain.md) and [release setup](docs/releasing.md).

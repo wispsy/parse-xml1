@@ -18,3 +18,5 @@ Before the first release:
 
 The publisher uses GitHub's OIDC identity and does not require a PyPI API token
 or repository secret.
+
+Dispatch the Release workflow on the protected version tag. Keep **publish** off for verification only; enable it only for an intentional new release. A push or tag does not start CI. The workflow checks the tag, source ancestry, artifact digests, and that the version does not already exist on PyPI.
