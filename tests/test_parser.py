@@ -129,7 +129,7 @@ class ParserTests(unittest.TestCase):
             node.name = "changed"
 
     def test_api_is_typed_and_requires_string_input(self) -> None:
-        assert parse_xml1.__version__ == "0.1.0"
+        assert parse_xml1.__version__ == "0.1.1"
         with self.assertRaisesRegex(TypeError, "XML source"):
             parse(12)
         with self.assertRaisesRegex(ValueError, "positive integer"):

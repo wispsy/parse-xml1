@@ -15,7 +15,7 @@ from .nodes import (
 )
 from .parser import Diagnostic, ParseError, ParseLimitError, ParseOptions, parse
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "Attribute",

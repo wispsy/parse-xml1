@@ -1,8 +1,8 @@
 [project]
 name = "parse-xml1"
-version = "0.1.0"
+version = "0.1.1"
 description = "Source-preserving XML 1.0 parser"
-readme = "README-pypi.md"
+readme = "README.md"
 requires-python = ">=3.14"
 license = "MIT"
 license-files = ["LICENSE"]
